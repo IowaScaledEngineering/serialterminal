@@ -1,20 +1,21 @@
 {
-  "short_name": "Serail",
-  "name": "Web Serial Terminal",
+  "short_name": "ISE Serial Terminal",
+  "name": "Serial Terminal - Iowa Scaled Engineering",
+  "description": "Iowa Scaled Engineering Serial Terminal — connect to and monitor serial devices directly from your browser over Web Serial.",
   "icons": [
     {
-      "src": "logo768.png",
+      "src": "ise-logo-icon.png",
       "type": "image/png",
-      "sizes": "768x512"
+      "sizes": "32x32"
     },
     {
-      "src": "logo512.png",
+      "src": "ise-logo-white.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "200x157"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#ef5552",
   "background_color": "#ffffff"
 }

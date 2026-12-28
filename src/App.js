@@ -83,12 +83,12 @@ function App() {
 
     serial.onSuccess = () => {
       setConnected(true)
-      setToast({ open: true, severity: 'success', value: 'Connected 🚀' })
+      setToast({ open: true, severity: 'success', value: 'Connected' })
     }
 
     serial.onFail = () => {
       setConnected(false)
-      setToast({ open: true, severity: 'error', value: 'Lost connection 🙀' })
+      setToast({ open: true, severity: 'error', value: 'Lost connection' })
     }
 
     serial.onReceive = (value) => {
@@ -128,33 +128,54 @@ function App() {
   }
 
   return (
-    <Box sx={{
-      display: 'flex',
-      flexDirection: 'column',
-      minHeight: '100vh',
-    }}>
+    <Box
+      sx={{
+        minWidth: 0,
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        backgroundColor: '#ffffff',
+      }}
+    >
       {/* Header */}
       <Header />
 
       {/* Homepage or Terminal */}
-      {connected ?
-        <Terminal
-          received={received}
-          send={handleSend}
-          sendRaw={handleRawSend}
-          openSettings={() => setSettingsOpen(true)}
-          echo={settings.echoFlag}
-          time={settings.timeFlag}
-          ctrl={settings.ctrlFlag}
-          clearToast={() => setToast({ open: true, severity: 'info', value: 'History cleared 🧹' })}
-        />
-        :
-        <Home
-          connect={connect}
-          supported={serial.supported}
-          openSettings={() => setSettingsOpen(true)}
-        />
-      }
+      <Box
+        component='main'
+        sx={{
+          flexGrow: 1,
+          width: '100%',
+          boxSizing: 'border-box',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: connected ? 'flex-start' : 'center',
+          alignItems: 'center',
+          py: connected ? 1.5 : 3,
+          px: 2,
+        }}
+      >
+        {connected ? (
+          <Terminal
+            received={received}
+            send={handleSend}
+            sendRaw={handleRawSend}
+            openSettings={() => setSettingsOpen(true)}
+            echo={settings.echoFlag}
+            time={settings.timeFlag}
+            ctrl={settings.ctrlFlag}
+            clearToast={() => setToast({ open: true, severity: 'info', value: 'History cleared' })}
+          />
+        ) : (
+          <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+            <Home
+              connect={connect}
+              supported={serial.supported}
+              openSettings={() => setSettingsOpen(true)}
+            />
+          </Box>
+        )}
+      </Box>
 
       {/* Settings Window */}
       <Settings
@@ -163,7 +184,7 @@ function App() {
         settings={settings}
         save={saveSettings}
         openPort={connected}
-        saveToast={() => setToast({ open: true, severity: 'success', value: 'Settings saved ✨' })}
+        saveToast={() => setToast({ open: true, severity: 'success', value: 'Settings saved' })}
       />
 
       {/* (Dis)connected Toast */}

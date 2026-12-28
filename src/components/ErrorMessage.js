@@ -7,31 +7,38 @@ import DialogActions from '@mui/material/DialogActions'
 import DialogContent from '@mui/material/DialogContent'
 import DialogContentText from '@mui/material/DialogContentText'
 import DialogTitle from '@mui/material/DialogTitle'
+import Link from '@mui/material/Link'
 import Typography from '@mui/material/Typography'
 import ChromeIcon from '../icons/Chrome'
 
 const ErrorMessage = (props) => {
-
     return (
         <Dialog open={props.open} onClose={props.close}>
             <DialogTitle>Connection failed</DialogTitle>
 
             <DialogContent>
-                <DialogContentText>
-                    {props.message}
-                </DialogContentText>
+                <DialogContentText>{props.message}</DialogContentText>
 
                 <Typography sx={{ mt: 2 }}>
-                    Looks like something went wrong 😢<br />
+                    Looks like something went wrong.
+                    <br />
                     We recommend using the latest version of&nbsp;
-                    <a href='https://www.google.com/chrome/' target='blank'>
+                    <Link
+                        href='https://www.google.com/chrome/'
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        underline='hover'
+                    >
                         <ChromeIcon fontSize='inherit' /> <b>Chrome</b>
-                    </a> for desktop.
+                    </Link>
+                    &nbsp;for desktop.
                 </Typography>
             </DialogContent>
 
             <DialogActions>
-                <Button onClick={props.close} color='primary'>Close</Button>
+                <Button onClick={props.close} color='primary'>
+                    Close
+                </Button>
             </DialogActions>
         </Dialog>
     )

@@ -70,7 +70,12 @@ const Terminal = (props) => {
     }
 
     return (
-        <Grid container spacing={1} sx={{ p: .75, }} onKeyDown={handleKeyDown}>
+        <Grid
+            container
+            spacing={1}
+            sx={{ width: '100%', maxWidth: '61rem', mx: 'auto' }}
+            onKeyDown={handleKeyDown}
+        >
             { /* Terminal Window */}
             <Grid item xs={12}>
                 <TerminalOutput

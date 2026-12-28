@@ -4,6 +4,7 @@ import PropTypes from 'prop-types'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import ButtonGroup from '@mui/material/ButtonGroup'
+import Tooltip from '@mui/material/Tooltip'
 import HistoryIcon from '@mui/icons-material/History'
 import HighlightOffIcon from '@mui/icons-material/HighlightOff'
 import SettingsIcon from '@mui/icons-material/Settings'
@@ -33,19 +34,25 @@ const TerminalOutput = (props) => {
             <ButtonGroup variant='text' className='terminalButtons'>
 
                 { /* Clear */}
-                <Button onClick={handleClear}>
-                    <HighlightOffIcon color='inherit' />
-                </Button>
+                <Tooltip title='Clear terminal'>
+                    <Button aria-label='Clear terminal' onClick={handleClear}>
+                        <HighlightOffIcon color='inherit' />
+                    </Button>
+                </Tooltip>
 
                 { /* History */}
-                <Button onClick={() => setHistoryOpen(true)}>
-                    <HistoryIcon color='inherit' />
-                </Button>
+                <Tooltip title='Command history'>
+                    <Button aria-label='Command history' onClick={() => setHistoryOpen(true)}>
+                        <HistoryIcon color='inherit' />
+                    </Button>
+                </Tooltip>
 
                 { /* Settings */}
-                <Button onClick={props.openSettings}>
-                    <SettingsIcon color='inherit' />
-                </Button>
+                <Tooltip title='Settings'>
+                    <Button aria-label='Settings' onClick={props.openSettings}>
+                        <SettingsIcon color='inherit' />
+                    </Button>
+                </Tooltip>
             </ButtonGroup>
 
             { /* Text */}

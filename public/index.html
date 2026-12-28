@@ -4,18 +4,129 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="description" content="A nice looking serial terminal in the web. Open-Source, free, and easy to use." />
-  <meta name="keywords" content="Web Serial, Serial Terminal, Serial Monitor, Spacehuhn" />
-  <meta name="author" content="Spacehuhn" />
+  <meta name="theme-color" content="#ef5552" />
+
+  <title>Serial Terminal - Iowa Scaled Engineering</title>
+  <meta
+    name="description"
+    content="Iowa Scaled Engineering Serial Terminal — connect to and monitor serial devices directly from your browser over Web Serial."
+  />
+  <meta name="author" content="Iowa Scaled Engineering" />
+
+  <!-- Link previews (Open Graph / Twitter) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Iowa Scaled Engineering" />
+  <meta property="og:title" content="Serial Terminal - Iowa Scaled Engineering" />
+  <meta
+    property="og:description"
+    content="Connect to and monitor serial devices directly from your browser over Web Serial — no drivers or app install needed."
+  />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Serial Terminal - Iowa Scaled Engineering" />
+  <meta
+    name="twitter:description"
+    content="Connect to and monitor serial devices directly from your browser over Web Serial — no drivers or app install needed."
+  />
+
   <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-  <link rel="icon" href="%PUBLIC_URL%/logo512.png" />
+  <link rel="icon" href="%PUBLIC_URL%/ise-logo-icon.png" />
   <link rel="stylesheet" href="%PUBLIC_URL%/fonts/fonts.css" />
-  <title>Spacehuhn Serial Terminal</title>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Iowa Scaled Engineering Serial Terminal",
+      "alternateName": "ISE Serial Terminal",
+      "description": "Connect to and monitor serial devices directly from your browser over Web Serial — no drivers or app install needed.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a browser with Web Serial support, such as Chrome, Edge or Opera",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Iowa Scaled Engineering",
+        "url": "https://www.iascaled.com/"
+      },
+      "isBasedOn": "https://github.com/spacehuhntech/serial",
+      "license": "https://github.com/spacehuhntech/serial/blob/main/LICENSE"
+    }
+  </script>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+    #root {
+      min-height: 100vh;
+    }
+    .seo-about {
+      background: #fafafa;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      color: rgba(0, 0, 0, 0.87);
+      font-family: Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      padding: 2.5rem 1.5rem 3rem;
+    }
+    .seo-about > div {
+      margin: 0 auto;
+      max-width: 48rem;
+    }
+    .seo-about h2 {
+      color: rgba(0, 0, 0, 0.87);
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin: 0 0 1rem;
+    }
+    .seo-about h3 {
+      color: rgba(0, 0, 0, 0.87);
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin: 1.75rem 0 0.5rem;
+    }
+    .seo-about p,
+    .seo-about li {
+      font-size: 0.92rem;
+    }
+    .seo-about code {
+      background: #f5f5f5;
+      border-radius: 3px;
+      color: #36464e;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.85em;
+      padding: 0.1em 0.35em;
+    }
+    .seo-about a {
+      color: #ef5552;
+      text-decoration: none;
+    }
+    .seo-about a:hover {
+      color: #ff1947;
+      text-decoration: underline;
+    }
+    .seo-about hr {
+      border: 0;
+      border-bottom: 0.1rem solid #777;
+      margin: 2rem 0 1.25rem;
+    }
+    .seo-about .credits-note {
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 
 <body>
-  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <noscript>
+    Iowa Scaled Engineering Serial Terminal connects to serial devices from your browser. You need to enable JavaScript to use it.
+  </noscript>
   <div id="root"></div>
   <!--
       This HTML file is a template.
@@ -28,7 +139,36 @@
       To create a production bundle, use `npm run build` or `yarn build`.
     -->
 
-  <script defer data-domain="terminal.spacehuhn.com" src="https://plausible.io/js/plausible.js"></script>
+  <section class="seo-about">
+    <div>
+      <h2>About the Iowa Scaled Engineering Serial Terminal</h2>
+      <h3>How to use the Serial Terminal</h3>
+      <ol>
+        <li>Click <strong>Connect</strong> and allow serial access.</li>
+        <li>Plug in your device over USB and select its serial port.</li>
+        <li>Use the <strong>Settings</strong> dialog to configure baud rate, line endings, echo, timestamps, and <code>Ctrl+C</code> / <code>Ctrl+D</code> handling.</li>
+        <li>Monitor serial output and send commands directly from your browser.</li>
+      </ol>
+
+      <h3>Browser requirements</h3>
+      <p>
+        This terminal uses the
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Serial#browser_compatibility" rel="noopener noreferrer">Web Serial API</a>,
+        which is supported in Chrome, Edge, and Opera on desktop. Safari and mobile browsers on iOS and Android are not
+        supported. Check the link above for the latest compatibility information.
+      </p>
+
+      <h3>Open source &amp; credits</h3>
+      <p>
+        This tool is based on the MIT-licensed
+        <a href="https://github.com/spacehuhntech/serial" rel="noopener noreferrer">Web Serial Terminal</a>
+        originally created by
+        <a href="https://spacehuhn.com" rel="noopener noreferrer">Spacehuhn</a>
+        (<a href="https://github.com/spacehuhntech/serial" rel="noopener noreferrer">GitHub</a>).
+        A huge thanks to them for this very useful tool!
+      </p>
+    </div>
+  </section>
 </body>
 
 </html>
